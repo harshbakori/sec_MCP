@@ -1,0 +1,39 @@
+{
+  "nodes": [
+    { "id": "user", "label": "User", "group": "UI" },
+    { "id": "webui", "label": "Open WebUI", "group": "UI" },
+    { "id": "mcpo", "label": "MCPO Server", "group": "Services" },
+    { "id": "llm_service", "label": "Ollama / Other Hosted LLMs", "group": "Services" },
+    { "id": "virustotal", "label": "VirusTotal", "group": "Threat Intelligence" },
+    { "id": "abuseipdb", "label": "AbuseIPDB", "group": "Threat Intelligence" },
+    { "id": "shodan", "label": "Shodan", "group": "Threat Intelligence" },
+    { "id": "urlscan", "label": "URLScan.io", "group": "Threat Intelligence" },
+    { "id": "splunk", "label": "Splunk", "group": "SIEM & Log Analysis" },
+    { "id": "elasticsearch", "label": "Elasticsearch", "group": "SIEM & Log Analysis" },
+    { "id": "graylog", "label": "Graylog", "group": "SIEM & Log Analysis" },
+    { "id": "tshark", "label": "Tshark (CLI)", "group": "Network Analysis" },
+    { "id": "zeek", "label": "Zeek (CLI)", "group": "Network Analysis" },
+    { "id": "volatility3", "label": "Volatility 3 (CLI)", "group": "Endpoint Forensics" },
+    { "id": "thesleuthkit", "label": "The Sleuth Kit (CLI)", "group": "Endpoint Forensics" },
+    { "id": "internalcmdb", "label": "Internal CMDB", "group": "Internal Systems" },
+    { "id": "activedirectoryldap", "label": "Active Directory/LDAP", "group": "Internal Systems" }
+  ],
+  "edges": [
+    { "from": "user", "to": "webui" },
+    { "from": "webui", "to": "mcpo" },
+    { "from": "mcpo", "to": "llm_service" },
+    { "from": "mcpo", "to": "virustotal" },
+    { "from": "mcpo", "to": "abuseipdb" },
+    { "from": "mcpo", "to": "shodan" },
+    { "from": "mcpo", "to": "urlscan" },
+    { "from": "mcpo", "to": "splunk" },
+    { "from": "mcpo", "to": "elasticsearch" },
+    { "from": "mcpo", "to": "graylog" },
+    { "from": "mcpo", "to": "tshark" },
+    { "from": "mcpo", "to": "zeek" },
+    { "from": "mcpo", "to": "volatility3" },
+    { "from": "mcpo", "to": "thesleuthkit" },
+    { "from": "mcpo", "to": "internalcmdb" },
+    { "from": "mcpo", "to": "activedirectoryldap" }
+  ]
+}
