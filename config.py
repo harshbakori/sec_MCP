@@ -13,3 +13,7 @@ SHODAN_BASE_URL = getenv("SHODAN_BASE_URL", "https://api.shodan.io")
 # URLScan.io API configuration
 URLSCAN_API_KEY = getenv("URLSCAN_API_KEY")
 URLSCAN_BASE_URL = getenv("URLSCAN_BASE_URL", "https://urlscan.io/api/v1")
+
+# OpenWebUI API configuration
+OPENWEBUI_URL = getenv("OPENWEBUI_URL")
+OPENWEBUI_TOKEN = getenv("OPENWEBUI_TOKEN")
