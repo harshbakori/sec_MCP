@@ -53,3 +53,82 @@ def get_scan_result(uuid: str) -> dict:
         return response.json()
     else:
         return {"error": response.text}
+
+@mcp.tool()
+def search_scans(query: str) -> dict:
+    """Search for scans on URLScan.io.
+
+    Reference: https://urlscan.io/docs/api/#search-api
+
+    Input:
+    - query (str): The search query (e.g., 'domain:example.com').
+
+    Output:
+    - A dictionary containing the search results from URLScan.io.
+    - A dictionary with an "error" key if the search fails.
+    """
+    headers = get_headers()
+    params = {"q": query}
+    response = requests.get(f"{BASE_URL}/search/", params=params, headers=headers)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        return {"error": response.text}
+
+@mcp.tool()
+def get_screenshot(uuid: str, destination_path: str) -> dict:
+    """Get the screenshot of a scan from URLScan.io.
+
+    Reference: https://urlscan.io/docs/api/#result-api-screenshots--dom-snapshots
+
+    Input:
+    - uuid (str): The UUID of the scan.
+    - destination_path (str): The path to save the screenshot to.
+
+    Output:
+    - A dictionary with a "status" key if successful.
+    - A dictionary with an "error" key if it fails.
+    """
+    response = requests.get(f"https://urlscan.io/screenshots/{uuid}.png")
+    if response.status_code == 200:
+        with open(destination_path, "wb") as f:
+            f.write(response.content)
+        return {"status": "success", "path": destination_path}
+    else:
+        return {"error": response.text}
+
+@mcp.tool()
+def get_dom(uuid: str) -> dict:
+    """Get the DOM of a scan from URLScan.io.
+
+    Reference: https://urlscan.io/docs/api/#result-api-screenshots--dom-snapshots
+
+    Input:
+    - uuid (str): The UUID of the scan.
+
+    Output:
+    - A dictionary containing the DOM of the scan.
+    - A dictionary with an "error" key if it fails.
+    """
+    response = requests.get(f"https://urlscan.io/dom/{uuid}/")
+    if response.status_code == 200:
+        return {"dom": response.text}
+    else:
+        return {"error": response.text}
+
+@mcp.tool()
+def get_user_quotas() -> dict:
+    """Get your API quotas from URLScan.io.
+
+    Reference: https://urlscan.io/docs/api/#quotas--rate-limiting
+
+    Output:
+    - A dictionary containing your API quotas.
+    - A dictionary with an "error" key if it fails.
+    """
+    headers = get_headers()
+    response = requests.get(f"{BASE_URL}/user/quotas/", headers=headers)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        return {"error": response.text}
