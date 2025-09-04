@@ -1,4 +1,6 @@
+
 import requests
+import concurrent.futures
 from backend.mcp_main import mcp
 
 BASE_URL = "https://api.greynoise.io/v3/community/"
@@ -23,3 +25,20 @@ def get_greynoise_ip_context(ip_address: str) -> dict:
         return response.json()
     else:
         return {"error": response.text}
+
+@mcp.tool()
+def get_greynoise_ip_context_bulk(ip_addresses: list[str]) -> list[dict]:
+    """
+    Retrieves the context of multiple IP addresses from GreyNoise in parallel.
+
+    This tool takes a list of IP addresses and uses threading to fetch the context for each IP concurrently.
+
+    Input:
+    - ip_addresses (list[str]): A list of IP addresses to retrieve context for.
+
+    Output:
+    - A list of dictionaries, where each dictionary contains the GreyNoise context for an IP address.
+    """
+    with concurrent.futures.ThreadPoolExecutor() as executor:
+        results = list(executor.map(get_greynoise_ip_context, ip_addresses))
+    return results
